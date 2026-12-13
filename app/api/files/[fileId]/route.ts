@@ -1,14 +1,11 @@
-import { openai } from "@/app/openai";
+// Archived Assistants API sample: this endpoint is intentionally disabled.
+// This route must never access the configured OpenAI key or legacy files.
+// Use POST /api/responses for the protected-by-default text demo instead.
+export const runtime = "nodejs";
 
-// download file by file ID
-export async function GET(_request, { params: { fileId } }) {
-  const [file, fileContent] = await Promise.all([
-    openai.files.retrieve(fileId),
-    openai.files.content(fileId),
-  ]);
-  return new Response(fileContent.body, {
-    headers: {
-      "Content-Disposition": `attachment; filename="${file.filename}"`,
-    },
-  });
-}
+const retired = () => Response.json(
+  { error: "Legacy Assistants API endpoint retired. Use /api/responses." },
+  { status: 410, headers: { "Cache-Control": "no-store" } },
+);
+
+export { retired as GET, retired as POST, retired as PUT, retired as PATCH, retired as DELETE };
