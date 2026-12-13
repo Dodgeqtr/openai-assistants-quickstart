@@ -1,38 +1,11 @@
-import { openai } from "@/app/openai";
-
+// Archived Assistants API sample: this endpoint is intentionally disabled.
+// This route must never access the configured OpenAI key or legacy files.
+// Use POST /api/responses for the protected-by-default text demo instead.
 export const runtime = "nodejs";
 
-// Create a new assistant
-export async function POST() {
-  const assistant = await openai.beta.assistants.create({
-    instructions: "You are a helpful assistant.",
-    name: "Quickstart Assistant",
-    model: "gpt-4o",
-    tools: [
-      { type: "code_interpreter" },
-      {
-        type: "function",
-        function: {
-          name: "get_weather",
-          description: "Determine weather in my location",
-          parameters: {
-            type: "object",
-            properties: {
-              location: {
-                type: "string",
-                description: "The city and state e.g. San Francisco, CA",
-              },
-              unit: {
-                type: "string",
-                enum: ["c", "f"],
-              },
-            },
-            required: ["location"],
-          },
-        },
-      },
-      { type: "file_search" },
-    ],
-  });
-  return Response.json({ assistantId: assistant.id });
-}
+const retired = () => Response.json(
+  { error: "Legacy Assistants API endpoint retired. Use /api/responses." },
+  { status: 410, headers: { "Cache-Control": "no-store" } },
+);
+
+export { retired as GET, retired as POST, retired as PUT, retired as PATCH, retired as DELETE };
