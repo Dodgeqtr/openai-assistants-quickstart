@@ -1,15 +1,11 @@
-import { openai } from "@/app/openai";
+// Archived Assistants API sample: this endpoint is intentionally disabled.
+// This route must never access the configured OpenAI key or legacy files.
+// Use POST /api/responses for the protected-by-default text demo instead.
+export const runtime = "nodejs";
 
-// Send a new message to a thread
-export async function POST(request, { params: { threadId } }) {
-  const { toolCallOutputs, runId } = await request.json();
+const retired = () => Response.json(
+  { error: "Legacy Assistants API endpoint retired. Use /api/responses." },
+  { status: 410, headers: { "Cache-Control": "no-store" } },
+);
 
-  const stream = openai.beta.threads.runs.submitToolOutputsStream(
-    threadId,
-    runId,
-    // { tool_outputs: [{ output: result, tool_call_id: toolCallId }] },
-    { tool_outputs: toolCallOutputs }
-  );
-
-  return new Response(stream.toReadableStream());
-}
+export { retired as GET, retired as POST, retired as PUT, retired as PATCH, retired as DELETE };
