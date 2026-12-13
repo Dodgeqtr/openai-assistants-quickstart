@@ -1,6 +1,6 @@
 # OpenAI Responses API starter
 
-A small Next.js text-chat starter using the supported OpenAI Responses API. The legacy Assistants API samples remain in the repository for historical reference only and are not operational.
+A small Next.js text-chat starter using the supported OpenAI Responses API. The legacy Assistants API samples remain in the repository for historical reference only. All legacy `/api/assistants/*` methods and `/api/files/[fileId]` are explicitly disabled with HTTP 410, so they cannot use the server's API key or expose files.
 
 ## Local setup
 
