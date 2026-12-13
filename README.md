@@ -1,73 +1,23 @@
-# OpenAI Assistants API Quickstart
+# OpenAI Responses API starter
 
-A quick-start template using the OpenAI [Assistants API](https://platform.openai.com/docs/assistants/overview) with [Next.js](https://nextjs.org/docs).
-<br/>
-<br/>
-![OpenAI Assistants API Quickstart](https://github.com/openai/openai-assistants-quickstart/assets/27232/755e85e9-3ea4-421f-b202-3b0c435ea270)
+A small Next.js text-chat starter using the supported OpenAI Responses API. The legacy Assistants API samples remain in the repository for historical reference only and are not operational.
 
-## Quickstart Setup
-
-### 1. Clone repo
+## Local setup
 
 ```shell
-git clone https://github.com/openai/openai-assistants-quickstart.git
+git clone https://github.com/Dodgeqtr/openai-assistants-quickstart.git
 cd openai-assistants-quickstart
+npm ci
 ```
 
-### 2. Set your [OpenAI API key](https://platform.openai.com/api-keys)
+Add `OPENAI_API_KEY` to your local `.env.local` (never commit it). Optionally set `OPENAI_MODEL`. Run `npm run dev` and visit http://localhost:3000.
 
-```shell
-export OPENAI_API_KEY="sk_..."
-```
+The homepage talks to the server-side `POST /api/responses` route, accepting JSON `{"input":"hello"}` and returning `{"answer":"..."}`. The body limit is 16 KiB, and input is limited to 8,000 characters. The Responses API request sets `store: false`. All secrets remain server-side.
 
-(or in `.env.example` and rename it to `.env`).
+**Production protection:** The demo is disabled by default in production. Do not enable `ALLOW_PUBLIC_RESPONSES_DEMO=true` on a publicly reachable deployment until authentication, rate limiting, per-user budgets and abuse controls are implemented. It is not an authenticated production service.
 
-### 3. Install dependencies
+**Billing and retries:** Each accepted request may incur API charges. Do **not** automatically retry requests that time out or otherwise have ambiguous outcomes: a previous generation may have succeeded and a retry could duplicate charges. A durable idempotency store and authenticated user limits should be added before enabling production access.
 
-```shell
-npm install
-```
+**Legacy examples:** The `/examples/basic-chat`, `/examples/function-calling`, `/examples/file-search` and former `/api/assistants/*` handlers use the retired Assistants API; they are archived and should not be treated as functional. Function calling, file search and streaming have not been migrated.
 
-### 4. Run
-
-```shell
-npm run dev
-```
-
-### 5. Navigate to [http://localhost:3000](http://localhost:3000).
-
-## Deployment
-
-You can deploy this project to Vercel or any other platform that supports Next.js.
-
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fopenai%2Fopenai-assistants-quickstart&env=OPENAI_API_KEY,OPENAI_ASSISTANT_ID&envDescription=API%20Keys%20and%20Instructions&envLink=https%3A%2F%2Fgithub.com%2Fopenai%2Fopenai-assistants-quickstart%2Fblob%2Fmain%2F.env.example)
-
-## Overview
-
-This project is intended to serve as a template for using the Assistants API in Next.js with [streaming](https://platform.openai.com/docs/assistants/overview/step-4-create-a-run), tool use ([code interpreter](https://platform.openai.com/docs/assistants/tools/code-interpreter) and [file search](https://platform.openai.com/docs/assistants/tools/file-search)), and [function calling](https://platform.openai.com/docs/assistants/tools/function-calling). While there are multiple pages to demonstrate each of these capabilities, they all use the same underlying assistant with all capabilities enabled.
-
-The main logic for chat will be found in the `Chat` component in `app/components/chat.tsx`, and the handlers starting with `api/assistants/threads` (found in `api/assistants/threads/...`). Feel free to start your own project and copy some of this logic in! The `Chat` component itself can be copied and used directly, provided you copy the styling from `app/components/chat.module.css` as well.
-
-### Pages
-
-- Basic Chat Example: [http://localhost:3000/examples/basic-chat](http://localhost:3000/examples/basic-chat)
-- Function Calling Example: [http://localhost:3000/examples/function-calling](http://localhost:3000/examples/function-calling)
-- File Search Example: [http://localhost:3000/examples/file-search](http://localhost:3000/examples/file-search)
-- Full-featured Example: [http://localhost:3000/examples/all](http://localhost:3000/examples/all)
-
-### Main Components
-
-- `app/components/chat.tsx` - handles chat rendering, [streaming](https://platform.openai.com/docs/assistants/overview?context=with-streaming), and [function call](https://platform.openai.com/docs/assistants/tools/function-calling/quickstart?context=streaming&lang=node.js) forwarding
-- `app/components/file-viewer.tsx` - handles uploading, fetching, and deleting files for [file search](https://platform.openai.com/docs/assistants/tools/file-search)
-
-### Endpoints
-
-- `api/assistants` - `POST`: create assistant (only used at startup)
-- `api/assistants/threads` - `POST`: create new thread
-- `api/assistants/threads/[threadId]/messages` - `POST`: send message to assistant
-- `api/assistants/threads/[threadId]/actions` - `POST`: inform assistant of the result of a function it decided to call
-- `api/assistants/files` - `GET`/`POST`/`DELETE`: fetch, upload, and delete assistant files for file search
-
-## Feedback
-
-Let us know if you have any thoughts, questions, or feedback in [this form](https://docs.google.com/forms/d/e/1FAIpQLScn_RSBryMXCZjCyWV4_ebctksVvQYWkrq90iN21l1HLv3kPg/viewform?usp=sf_link)!
+See [RESPONSES_MIGRATION.md](RESPONSES_MIGRATION.md) and the [official migration guide](https://developers.openai.com/api/docs/assistants/migration).
