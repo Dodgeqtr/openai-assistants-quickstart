@@ -22,20 +22,17 @@ const FileViewer = () => {
   const [files, setFiles] = useState([]);
 
   useEffect(() => {
+    const fetchFiles = async () => {
+      const resp = await fetch("/api/assistants/files", { method: "GET" });
+      if (!resp.ok) return;
+      const data = await resp.json();
+      if (Array.isArray(data)) setFiles(data);
+    };
     const interval = setInterval(() => {
-      fetchFiles();
+      void fetchFiles().catch(() => undefined);
     }, 1000);
-
     return () => clearInterval(interval);
   }, []);
-
-  const fetchFiles = async () => {
-    const resp = await fetch("/api/assistants/files", {
-      method: "GET",
-    });
-    const data = await resp.json();
-    setFiles(data);
-  };
 
   const handleFileDelete = async (fileId) => {
     await fetch("/api/assistants/files", {

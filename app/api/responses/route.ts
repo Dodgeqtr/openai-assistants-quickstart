@@ -34,6 +34,16 @@ export async function POST(request: Request) {
   if (process.env.NODE_ENV === "production" && process.env.ALLOW_PUBLIC_RESPONSES_DEMO !== "true") {
     return Response.json({ error: "Demo disabled in production; add authentication, rate limits and cost controls before enabling." }, { status: 503 });
   }
+  // Reject browser cross-origin requests and non-JSON form-style bodies before
+  // any upstream request. The production demo gate above remains unchanged.
+  const origin = request.headers.get("origin");
+  if (origin !== null && origin !== new URL(request.url).origin) {
+    return Response.json({ error: "Cross-origin requests are not allowed" }, { status: 403 });
+  }
+  const contentType = request.headers.get("content-type")?.split(";")[0].trim().toLowerCase();
+  if (contentType !== "application/json") {
+    return Response.json({ error: "Expected application/json" }, { status: 415 });
+  }
   const key = process.env.OPENAI_API_KEY;
   if (!key) return Response.json({ error: "OPENAI_API_KEY is not configured" }, { status: 503 });
 
@@ -54,6 +64,7 @@ export async function POST(request: Request) {
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
       body: JSON.stringify({ model: process.env.OPENAI_MODEL ?? "gpt-4.1-mini", input: input.trim(), store: false }),
       signal: AbortSignal.timeout(30_000),
+      redirect: "error",
     });
     if (!upstream.ok) {
       console.error("Responses upstream returned non-success status", { status: upstream.status });
