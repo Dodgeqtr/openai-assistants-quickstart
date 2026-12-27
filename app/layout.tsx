@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Inter } from "next/font/google";
 import "./globals.css";
 const inter = Inter({ subsets: ["latin"] });
@@ -13,7 +14,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en">
       <body className={inter.className}>
         {children}
-        <img className="logo" src="/openai.svg" alt="OpenAI Logo" />
+        <Image className="logo" src="/openai.svg" alt="OpenAI Logo" width={32} height={32} unoptimized />
       </body>
     </html>
   );

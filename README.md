@@ -4,6 +4,8 @@ A small Next.js text-chat starter using the supported OpenAI Responses API. The 
 
 ## Local setup
 
+Use Node.js 22 (as in CI). This starter uses Next.js 16 and React 19. For verification: `npm run build`, `npm run typecheck`, `npm run lint`, `npm test`, and `npm audit --package-lock-only`. Tests use mocked upstream requests and do not require credentials or make model calls.
+
 ```shell
 git clone https://github.com/Dodgeqtr/openai-assistants-quickstart.git
 cd openai-assistants-quickstart
@@ -12,7 +14,7 @@ npm ci
 
 Add `OPENAI_API_KEY` to your local `.env.local` (never commit it). Optionally set `OPENAI_MODEL`. Run `npm run dev` and visit http://localhost:3000.
 
-The homepage talks to the server-side `POST /api/responses` route, accepting JSON `{"input":"hello"}` and returning `{"answer":"..."}`. The body limit is 16 KiB, and input is limited to 8,000 characters. The Responses API request sets `store: false`. All secrets remain server-side.
+The homepage talks to the server-side `POST /api/responses` route, accepting JSON `{"input":"hello"}` and returning `{"answer":"..."}`. The body limit is 16 KiB, and input is limited to 8,000 characters. The Responses API request sets `store: false`. All secrets remain server-side. Cross-origin browser requests and non-JSON content types are rejected; these controls are not a substitute for authentication.
 
 **Production protection:** The demo is disabled by default in production. Do not enable `ALLOW_PUBLIC_RESPONSES_DEMO=true` on a publicly reachable deployment until authentication, rate limiting, per-user budgets and abuse controls are implemented. It is not an authenticated production service.
 
